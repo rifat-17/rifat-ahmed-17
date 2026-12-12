@@ -36,11 +36,11 @@ export const heroConfig = {
     "Full-stack web developer specializing in React, Next.js, Node.js, and MongoDB. Focused on building responsive, human-centered interfaces backed by reliable server architecture and thoughtful engineering.",
   primaryCta: {
     text: "View Featured Work",
-    href: "#projects",
+    href: "/projects",
   },
   secondaryCta: {
     text: "Get In Touch",
-    href: "#contact",
+    href: "/#contact",
   },
 };
 
@@ -68,6 +68,7 @@ export const skillsMatrixCategories = [
       { name: "TypeScript" },
       { name: "JavaScript" },
       { name: "Tailwind CSS" },
+      { name: "shadcn/ui" },
       { name: "HTML5 / CSS3" },
     ],
   },
@@ -81,6 +82,8 @@ export const skillsMatrixCategories = [
       { name: "Express.js" },
       { name: "MongoDB" },
       { name: "RESTful APIs" },
+      { name: "Better Auth" },
+      { name: "Stripe" },
       { name: "Authentication" },
     ],
   },
@@ -106,9 +109,74 @@ export const primaryTechnologies = skillsMatrixCategories.flatMap((cat) =>
 
 // Featured Projects with Factual Metadata & Working Links
 export const projectsData = [
+
+  {
+    id: "wedplan",
+    number: "01",
+    name: "WedPlan",
+    subtitle: "Full-Stack Wedding Planning Platform",
+    category: "Full-Stack Web App",
+    route: "app/services",
+    description:
+      "A full-stack wedding planning platform where customers can discover wedding services and manage bookings, featuring role-based dashboards for Customers, Vendors, and Admins.",
+    architecture: [
+      "Role-based authentication and dashboards for Customers, Vendors, and Admins using Better Auth, Google OAuth, and JWT",
+      "RESTful APIs for service discovery, booking management, and admin operations",
+      "Stripe Checkout integration for vendor premium subscriptions",
+      "Modular full-stack architecture with Next.js, TypeScript, Express.js, MongoDB, and shadcn/ui",
+    ],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+      "Stripe",
+    ],
+    liveUrl: "https://wedplan-client-beige.vercel.app/",
+    githubUrl: "https://github.com/rifat-17/wedplan-client",
+    backendUrl: "https://github.com/rifat-17/wedplan-server",
+    accent: "from-rose-500/20 via-pink-500/10 to-transparent",
+    badgeColor: "border-rose-500/40 text-rose-300 bg-rose-500/10",
+    previewType: "wedplan",
+  },
+  {
+    id: "booknook",
+    number: "02",
+    name: "BookNook",
+    subtitle: "Full-Stack Book Discovery & Borrowing App",
+    category: "Full-Stack Web App",
+    route: "app/books",
+    description:
+      "A full-stack application for discovering, managing, and borrowing books with a responsive user interface, RESTful APIs, and protected user-specific operations.",
+    architecture: [
+      "RESTful APIs built with Express.js and MongoDB for book catalog data and borrowing workflows",
+      "Authentication with Better Auth, Google OAuth, email/password login, and JWT-protected backend routes",
+      "Responsive book discovery and borrowing management UI built with Next.js, TypeScript, and Tailwind CSS",
+    ],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+    ],
+    liveUrl: "https://booknook-client-nu.vercel.app/",
+    githubUrl: "https://github.com/rifat-17/booknook-client",
+    backendUrl: "https://github.com/rifat-17/booknook-server",
+    accent: "from-amber-500/20 via-orange-500/10 to-transparent",
+    badgeColor: "border-amber-500/40 text-amber-300 bg-amber-500/10",
+    previewType: "booknook",
+  },
+
   {
     id: "bazar-dor",
-    number: "01",
+    number: "03",
     name: "BazarDor — বাজার দর",
     subtitle: "Daily Commodity & Market Price Tracking Platform",
     category: "Full-Stack Web App",
@@ -130,7 +198,7 @@ export const projectsData = [
   },
   {
     id: "fit-log",
-    number: "02",
+    number: "04",
     name: "FitLog",
     subtitle: "Workout Tracking & Routine Planner",
     category: "Web Application",
@@ -152,7 +220,7 @@ export const projectsData = [
   },
   {
     id: "dev-stack",
-    number: "03",
+    number: "05",
     name: "DevStack",
     subtitle: "Developer Tools & Resource Directory",
     category: "Frontend Web App",
@@ -172,6 +240,7 @@ export const projectsData = [
     badgeColor: "border-purple-500/40 text-purple-300 bg-purple-500/10",
     previewType: "devstack",
   },
+
 ];
 
 // Academic & Professional Studies
@@ -195,9 +264,10 @@ export const educationData = [
 
 // Navigation Links
 export const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
-  { name: "Projects", href: "#projects" },
-  // { name: "Education", href: "#education" },
-  { name: "Contact", href: "#contact" },
+  { name: "Home", href: "/" },
+  { name: "About", href: "/about" },
+  { name: "Skills", href: "/skills" },
+  { name: "Projects", href: "/projects" },
+  // { name: "Education", href: "/about#education" },
+  { name: "Contact", href: "/#contact" },
 ];

@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { skillsMatrixCategories } from "@/data/portfolioData";
 import { CodeIcon, ServerIcon, TerminalIcon } from "./Icons";
 
-export default function Skills() {
+export default function Skills({ standalone = false }) {
   const [activeTab, setActiveTab] = useState("all");
 
   const filterTabs = [
@@ -37,10 +37,10 @@ export default function Skills() {
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="py-20 md:py-28 relative"
+      className={standalone ? "pt-28 pb-20 md:pt-32 md:pb-28 relative" : "py-20 md:py-28 relative"}
     >
       {/* Subtle section transition accent */}
-      <div className="section-divider mb-20" />
+      {!standalone && <div className="section-divider mb-20" />}
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}

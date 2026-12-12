@@ -1,34 +1,27 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { navLinks } from "@/data/portfolioData";
 import { MenuIcon, CloseIcon, FileTextIcon } from "./Icons";
 
-export default function Navbar({ onOpenResume }) {
+export default function Navbar() {
+  const pathname = usePathname();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("about");
 
-  // Track scroll position to update navbar border and active link
+  const isLinkActive = (href) => {
+    if (href === "/") return pathname === "/";
+    if (href.includes("#")) return false;
+    return pathname === href;
+  };
+
+  // Track scroll position to update navbar border
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 15);
-
-      const sections = ["about", "skills", "projects", "contact"];
-      const scrollPosition = window.scrollY + 220;
-
-      for (const sectionId of sections) {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          const top = element.offsetTop;
-          const height = element.offsetHeight;
-          if (scrollPosition >= top && scrollPosition < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
-        }
-      }
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -60,7 +53,7 @@ export default function Navbar({ onOpenResume }) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 h-16 flex items-center transition-all duration-300 ${
+      className={`print:hidden fixed top-0 left-0 right-0 z-40 h-16 flex items-center transition-all duration-300 ${
         isScrolled
           ? "bg-[#09090b]/90 backdrop-blur-xl border-b border-zinc-800/80 shadow-[0_4px_24px_-4px_rgba(0,0,0,0.6)]"
           : "bg-transparent"
@@ -69,8 +62,8 @@ export default function Navbar({ onOpenResume }) {
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-2">
           {/* Personal Monogram & Identity */}
-          <a
-            href="#home"
+          <Link
+            href="/"
             className="group flex items-center gap-2 text-base sm:text-lg font-bold tracking-tight text-white shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-lg p-1"
             aria-label="Mohammod Rifat Ahmed Homepage"
           >
@@ -87,7 +80,7 @@ export default function Navbar({ onOpenResume }) {
               </span>
               <span>Available</span>
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Navigation Links with animated active pill (Active at lg: 1024px+) */}
           <nav
@@ -95,10 +88,9 @@ export default function Navbar({ onOpenResume }) {
             className="hidden lg:flex items-center gap-1 bg-zinc-900/80 px-2 py-1.5 rounded-full border border-zinc-800/90 backdrop-blur-md shadow-inner"
           >
             {navLinks.map((link) => {
-              const linkId = link.href.replace("#", "");
-              const isActive = activeSection === linkId;
+              const isActive = isLinkActive(link.href);
               return (
-                <a
+                <Link
                   key={link.name}
                   href={link.href}
                   className={`relative px-3.5 py-1.5 rounded-full text-xs font-medium tracking-wide transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 ${
@@ -115,41 +107,43 @@ export default function Navbar({ onOpenResume }) {
                     />
                   )}
                   <span className="relative z-10">{link.name}</span>
-                </a>
+                </Link>
               );
             })}
           </nav>
 
           {/* Desktop Right Action Area: Resume + Let's Talk (Active at lg: 1024px+) */}
           <div className="hidden lg:flex items-center gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
+            <Link
+              href="/resume"
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 ${
+                pathname === "/resume"
+                  ? "text-white bg-zinc-800 border-zinc-700"
+                  : "text-zinc-300 hover:text-white bg-zinc-900/80 hover:bg-zinc-800 border-zinc-800 hover:border-zinc-700"
+              }`}
             >
               <FileTextIcon className="w-3.5 h-3.5 text-zinc-400" />
               <span>Resume</span>
-            </button>
+            </Link>
 
-            <a
-              href="#contact"
+            <Link
+              href="/#contact"
               className="inline-flex items-center justify-center px-4 py-1.5 rounded-lg text-xs font-semibold text-white bg-rose-600 hover:bg-rose-500 transition-all shadow-[0_2px_12px_-2px_rgba(225,29,72,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
             >
               Let&apos;s Talk
-            </a>
+            </Link>
           </div>
 
           {/* Mobile & Tablet Actions (0px to 1023px) */}
           <div className="flex lg:hidden items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={onOpenResume}
+            <Link
+              href="/resume"
               aria-label="View Resume Summary"
               className="min-h-[44px] px-2.5 py-1.5 rounded-lg text-xs font-medium text-zinc-300 hover:text-white bg-zinc-900 border border-zinc-800 hover:border-zinc-700 flex items-center gap-1.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
             >
               <FileTextIcon className="w-3.5 h-3.5 text-rose-400 shrink-0" />
               <span className="hidden xs:inline">Resume</span>
-            </button>
+            </Link>
 
             <button
               type="button"
@@ -194,10 +188,9 @@ export default function Navbar({ onOpenResume }) {
 
               <nav aria-label="Mobile Navigation Links" className="space-y-1.5">
                 {navLinks.map((link) => {
-                  const linkId = link.href.replace("#", "");
-                  const isActive = activeSection === linkId;
+                  const isActive = isLinkActive(link.href);
                   return (
-                    <a
+                    <Link
                       key={link.name}
                       href={link.href}
                       onClick={() => setMobileMenuOpen(false)}
@@ -209,31 +202,28 @@ export default function Navbar({ onOpenResume }) {
                     >
                       <span>{link.name}</span>
                       <span className="font-mono text-xs text-zinc-600">→</span>
-                    </a>
+                    </Link>
                   );
                 })}
               </nav>
             </div>
 
             <div className="pt-6 pb-6 border-t border-zinc-800 space-y-3">
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 onClick={() => setMobileMenuOpen(false)}
                 className="w-full min-h-[44px] inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 transition-colors shadow-lg shadow-rose-950/40"
               >
                 Let&apos;s Talk
-              </a>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenResume();
-                }}
+              </Link>
+              <Link
+                href="/resume"
+                onClick={() => setMobileMenuOpen(false)}
                 className="w-full min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-medium text-zinc-300 bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-colors"
               >
                 <FileTextIcon className="w-4 h-4 text-zinc-400" />
                 <span>View Full Resume</span>
-              </button>
+              </Link>
             </div>
           </motion.div>
         )}

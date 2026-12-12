@@ -1,19 +1,20 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { personalData } from "@/data/portfolioData";
 import { ArrowUpRightIcon } from "./Icons";
 
-export default function AboutMe() {
+export default function AboutMe({ standalone = false }) {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="py-20 md:py-28 relative"
+      className={standalone ? "pt-28 pb-20 md:pt-32 md:pb-28 relative" : "py-20 md:py-28 relative"}
     >
       {/* Subtle section transition accent */}
-      <div className="section-divider mb-20" />
+      {!standalone && <div className="section-divider mb-20" />}
 
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
@@ -90,13 +91,13 @@ export default function AboutMe() {
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="font-mono text-zinc-300">Open to junior full-stack &amp; frontend roles</span>
               </div>
-              <a
-                href="#contact"
+              <Link
+                href="/#contact"
                 className="inline-flex items-center gap-1.5 text-rose-400 hover:text-rose-300 font-medium transition-colors"
               >
                 <span>Get in touch</span>
                 <ArrowUpRightIcon className="w-3.5 h-3.5" />
-              </a>
+              </Link>
             </div>
           </motion.div>
         </div>

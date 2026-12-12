@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { personalData, navLinks } from "@/data/portfolioData";
 import { GithubIcon, LinkedinIcon } from "./Icons";
 
@@ -12,7 +13,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-zinc-800/80 bg-[#09090b] py-12 text-xs text-zinc-500 relative">
+    <footer className="print:hidden border-t border-zinc-800/80 bg-[#09090b] py-12 text-xs text-zinc-500 relative">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6">
           {/* Brand & Identity */}
@@ -32,13 +33,13 @@ export default function Footer() {
           {/* Quick Nav Links */}
           <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-4 text-xs font-mono">
             {navLinks.map((link) => (
-              <a
+              <Link
                 key={link.name}
                 href={link.href}
                 className="text-zinc-400 hover:text-white transition-colors"
               >
                 {link.name}
-              </a>
+              </Link>
             ))}
           </nav>
 

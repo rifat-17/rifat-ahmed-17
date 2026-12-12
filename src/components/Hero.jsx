@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { heroConfig, personalData } from "@/data/portfolioData";
 import {
@@ -14,7 +15,7 @@ import {
   FileTextIcon,
 } from "./Icons";
 
-export default function Hero({ onOpenResume }) {
+export default function Hero() {
   const [activeTab, setActiveTab] = useState("profile");
   const [copiedCode, setCopiedCode] = useState(false);
 
@@ -111,30 +112,29 @@ export const engineer: Developer = {
 
             {/* Action Buttons (Stacked on mobile, row on tablet/desktop) */}
             <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3 pt-2">
-              <a
+              <Link
                 href={heroConfig.primaryCta.href}
                 className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-rose-600 hover:bg-rose-500 transition-all shadow-[0_4px_16px_-2px_rgba(225,29,72,0.4)] hover:shadow-[0_6px_20px_-2px_rgba(225,29,72,0.5)] focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
               >
                 <span>{heroConfig.primaryCta.text}</span>
                 <ArrowUpRightIcon className="w-3.5 h-3.5 shrink-0" />
-              </a>
+              </Link>
 
-              <a
+              <Link
                 href={heroConfig.secondaryCta.href}
                 className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-200 hover:text-white bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
               >
                 <MailIcon className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
                 <span>{heroConfig.secondaryCta.text}</span>
-              </a>
+              </Link>
 
-              <button
-                type="button"
-                onClick={onOpenResume}
+              <Link
+                href="/resume"
                 className="min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-300 hover:text-white bg-transparent hover:bg-zinc-900/60 border border-zinc-800/80 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
               >
                 <FileTextIcon className="w-3.5 h-3.5 text-rose-400 shrink-0" />
                 <span>Resume</span>
-              </button>
+              </Link>
             </div>
 
             {/* Quick Profiles and Core Technical Focus for instant recruiter scan */}
