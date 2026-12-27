@@ -129,6 +129,7 @@ export const projectsData = [
     liveUrl: "https://green-basket-client-nu.vercel.app/",
     githubUrl: "https://github.com/rifat-17/green-basket-client",
     backendUrl: "https://github.com/rifat-17/green-basket-server",
+    image: "/projects/greenBasket.png",
     previewType: "greenbasket",
   },
 
@@ -160,6 +161,7 @@ export const projectsData = [
     liveUrl: "https://wedplan-client-beige.vercel.app/",
     githubUrl: "https://github.com/rifat-17/wedplan-client",
     backendUrl: "https://github.com/rifat-17/wedplan-server",
+    image: "/projects/wedplan.png",
     previewType: "wedplan",
   },
   {
@@ -187,6 +189,7 @@ export const projectsData = [
     liveUrl: "https://booknook-client-nu.vercel.app/",
     githubUrl: "https://github.com/rifat-17/booknook-client",
     backendUrl: "https://github.com/rifat-17/booknook-server",
+    image: "/projects/booknook.png",
     previewType: "booknook",
   },
 
@@ -207,6 +210,7 @@ export const projectsData = [
     technologies: ["Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
     liveUrl: "https://bazar-dor-beryl.vercel.app/",
     githubUrl: "https://github.com/rifat-17/Bazar-Dor",
+    image: "/projects/bazar-dor.png",
     previewType: "market",
   },
   {
@@ -226,6 +230,7 @@ export const projectsData = [
     technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     liveUrl: "https://fit-log-chi-six.vercel.app/",
     githubUrl: "https://github.com/rifat-17/fit-log",
+    image: "/projects/fit-log.png",
     previewType: "fitness",
   },
   {
@@ -245,11 +250,11 @@ export const projectsData = [
     technologies: ["React", "TypeScript", "Tailwind CSS", "DaisyUI"],
     liveUrl: "https://a05-devstack.netlify.app/",
     githubUrl: "https://github.com/rifat-17/A05-DevStack-Project",
+    image: "/projects/dev-stack.png",
     previewType: "devstack",
   },
 
 ];
-
 
 // Navigation Links
 export const navLinks = [

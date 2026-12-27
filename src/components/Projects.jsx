@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { projectsData } from "@/data/portfolioData";
 import {
@@ -18,6 +19,19 @@ export default function Projects({ standalone = false }) {
 
   // Render stylized interactive UI Mockups for each project
   const renderProjectMockup = (project) => {
+    if (project.image) {
+      return (
+        <div className="relative aspect-video w-full overflow-hidden border-b border-zinc-800/80 bg-[#0d0d10]">
+          <Image
+            src={project.image}
+            alt={`${project.name} thumbnail`}
+            fill
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+            className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+          />
+        </div>
+      );
+    }
 
     if (project.previewType === "greenbasket") {
       return (
@@ -197,18 +211,6 @@ export default function Projects({ standalone = false }) {
             <span className="text-rose-400">const</span> [val, setVal] = useStorage(key, init);
           </div>
         </div>
-
-        {!standalone && projectsData.length > 3 && (
-          <div className="mt-10 flex justify-center">
-            <Link
-              href="/projects"
-              className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-zinc-200 hover:text-white bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-800 hover:border-zinc-700 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
-            >
-              <span>View All Projects ({projectsData.length})</span>
-              <ArrowUpRightIcon className="w-4 h-4 text-rose-400" />
-            </Link>
-          </div>
-        )}
       </div>
     );
   };
