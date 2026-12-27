@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://rifat-portfolio.vercel.app"),
+  metadataBase: new URL("https://rifat-ahmed-17.vercel.app"),
   title: {
     default: "Mohammod Rifat Ahmed | Full-Stack Web Developer",
     template: "%s | Mohammod Rifat Ahmed",
@@ -44,17 +44,26 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://rifat-portfolio.vercel.app",
+    url: "https://rifat-ahmed-17.vercel.app",
     siteName: "Mohammod Rifat Ahmed — Full-Stack Developer Portfolio",
     title: "Mohammod Rifat Ahmed | Full-Stack Web Developer",
     description:
       "Full-Stack Web Developer specializing in React, Next.js, Node.js, and MongoDB. Building responsive, human-centered web apps with clean architecture.",
+    images: [
+      {
+        url: "/projects/greenBasket.png",
+        width: 1280,
+        height: 720,
+        alt: "Mohammod Rifat Ahmed — Full-Stack Web Developer Portfolio",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Mohammod Rifat Ahmed | Full-Stack Web Developer",
     description:
       "Full-Stack Web Developer specializing in React, Next.js, Node.js, and MongoDB. Building modern web applications with clean architecture.",
+    images: ["/projects/greenBasket.png"],
   },
   robots: {
     index: true,
