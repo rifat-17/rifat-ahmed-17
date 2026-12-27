@@ -17,45 +17,172 @@ import {
 
 export default function Hero() {
   const [activeTab, setActiveTab] = useState("profile");
-  const [copiedCode, setCopiedCode] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("idle");
 
-  const snippetProfile = `// developer.ts — Full-Stack Engineer Profile
-export const engineer: Developer = {
-  name: "${personalData.name}",
-  role: "${personalData.role}",
-  location: "${personalData.location}",
-  status: "${personalData.status}",
-  specialties: [
-    "Frontend Component Architecture",
-    "Scalable RESTful Backend APIs",
-    "Document Database Modeling (MongoDB)",
-    "AgriTech & Practical Problem Solving"
-  ],
-  stack: ["Next.js", "React", "TypeScript", "Node.js", "MongoDB"],
-  openToCollaboration: true,
-};`;
+  const profileLines = [
+    {
+      className: "text-zinc-500 italic",
+      tokens: [{ text: "// Mohammod Rifat Ahmed — Full-Stack Profile" }],
+    },
+    {
+      tokens: [
+        { text: "export const", className: "text-rose-400" },
+        { text: " " },
+        { text: "engineer", className: "text-cyan-300" },
+        { text: ": " },
+        { text: "Developer", className: "text-amber-300" },
+        { text: " = {" },
+      ],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: "name:", className: "text-zinc-400" },
+        { text: " " },
+        { text: `"${personalData.name}"`, className: "text-emerald-300" },
+        { text: "," },
+      ],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: "role:", className: "text-zinc-400" },
+        { text: " " },
+        { text: `"${personalData.role}"`, className: "text-emerald-300" },
+        { text: "," },
+      ],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: "location:", className: "text-zinc-400" },
+        { text: " " },
+        { text: `"${personalData.location}"`, className: "text-emerald-300" },
+        { text: "," },
+      ],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: "focus:", className: "text-zinc-400" },
+        { text: " " },
+        { text: '"Modern Web & Scalable Systems"', className: "text-emerald-300" },
+        { text: "," },
+      ],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: "stack:", className: "text-zinc-400" },
+        { text: " [" },
+        { text: '"Next.js"', className: "text-rose-300" },
+        { text: ", " },
+        { text: '"React"', className: "text-rose-300" },
+        { text: ", " },
+        { text: '"Node"', className: "text-cyan-300" },
+        { text: ", " },
+        { text: '"Mongo"', className: "text-emerald-300" },
+        { text: "]," },
+      ],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: "availableForHire:", className: "text-zinc-400" },
+        { text: " " },
+        { text: "true", className: "text-amber-400" },
+      ],
+    },
+    {
+      tokens: [{ text: "};" }],
+    },
+  ];
 
-  const snippetStack = `{
-  "coreTechnologies": {
-    "frontend": ["React", "Next.js", "TypeScript", "Tailwind CSS"],
-    "backend": ["Node.js", "Express.js", "REST APIs"],
-    "database": ["MongoDB", "Mongoose"],
-    "auth": ["Better Auth", "JWT", "Session Management"],
-    "tooling": ["Git", "GitHub", "Vercel", "Postman"]
-  },
-  "metrics": {
-    "cleanArchitecture": true,
-    "responsiveUX": true,
-    "fastHydration": true
-  }
-}`;
+  const stackLines = [
+    {
+      className: "text-zinc-500 italic",
+      tokens: [{ text: "// Architecture & Stack Matrix" }],
+    },
+    {
+      tokens: [{ text: "{" }],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: '"frontend"', className: "text-cyan-300" },
+        { text: ": [" },
+        { text: '"React 19"', className: "text-emerald-300" },
+        { text: ", " },
+        { text: '"Next.js 15+"', className: "text-emerald-300" },
+        { text: ", " },
+        { text: '"TypeScript"', className: "text-emerald-300" },
+        { text: "]," },
+      ],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: '"backend"', className: "text-cyan-300" },
+        { text: ": [" },
+        { text: '"Node.js"', className: "text-emerald-300" },
+        { text: ", " },
+        { text: '"Express.js"', className: "text-emerald-300" },
+        { text: ", " },
+        { text: '"REST APIs"', className: "text-emerald-300" },
+        { text: "]," },
+      ],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: '"database"', className: "text-cyan-300" },
+        { text: ": [" },
+        { text: '"MongoDB"', className: "text-emerald-300" },
+        { text: ", " },
+        { text: '"Mongoose"', className: "text-emerald-300" },
+        { text: "]," },
+      ],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: '"interests"', className: "text-cyan-300" },
+        { text: ": [" },
+        { text: '"AgriTech"', className: "text-rose-300" },
+        { text: ", " },
+        { text: '"Real-Time Systems"', className: "text-rose-300" },
+        { text: "]," },
+      ],
+    },
+    {
+      indent: true,
+      tokens: [
+        { text: '"performance"', className: "text-cyan-300" },
+        { text: ": " },
+        { text: "100", className: "text-amber-400" },
+      ],
+    },
+    {
+      tokens: [{ text: "}" }],
+    },
+  ];
 
-  const currentCode = activeTab === "profile" ? snippetProfile : snippetStack;
+  const currentLines = activeTab === "profile" ? profileLines : stackLines;
+  const currentCode = currentLines
+    .map((line) => `${line.indent ? "  " : ""}${line.tokens.map((t) => t.text).join("")}`)
+    .join("\n");
 
-  const handleCopyCode = () => {
-    navigator.clipboard.writeText(currentCode);
-    setCopiedCode(true);
-    setTimeout(() => setCopiedCode(false), 2000);
+  const handleCopyCode = async () => {
+    try {
+      if (!navigator?.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(currentCode);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("error");
+    }
+    setTimeout(() => setCopyStatus("idle"), 2000);
   };
 
   return (
@@ -235,11 +362,13 @@ export const engineer: Developer = {
                   aria-label="Copy code snippet to clipboard"
                   className="min-h-[32px] flex items-center gap-1 px-2.5 py-1 rounded-md text-[11px] font-mono text-zinc-400 hover:text-zinc-200 bg-zinc-800/60 hover:bg-zinc-800 border border-zinc-700/60 transition-colors shrink-0"
                 >
-                  {copiedCode ? (
+                  {copyStatus === "copied" ? (
                     <>
                       <CheckIcon className="w-3 h-3 text-rose-400 shrink-0" />
                       <span className="text-rose-400">Copied</span>
                     </>
+                  ) : copyStatus === "error" ? (
+                    <span className="text-amber-400">Failed</span>
                   ) : (
                     <>
                       <CopyIcon className="w-3 h-3 text-zinc-400 shrink-0" />
@@ -251,127 +380,26 @@ export const engineer: Developer = {
 
               {/* Code Editor Body with Horizontal Scroll containment */}
               <div className="p-3.5 sm:p-5 font-mono text-xs leading-relaxed text-zinc-300 bg-[#0c0c0e] overflow-x-auto w-full min-w-0 max-h-[340px]">
-                {activeTab === "profile" ? (
-                  <div className="space-y-0.5 min-w-max">
-                    <div className="flex text-zinc-500 italic">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">1</span>
-                      <span>{"// Mohammod Rifat Ahmed — Full-Stack Profile"}</span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">2</span>
-                      <span>
-                        <span className="text-rose-400">export const</span>{" "}
-                        <span className="text-cyan-300">engineer</span>:{" "}
-                        <span className="text-amber-300">Developer</span> = &#123;
+                <div className="space-y-0.5 min-w-max">
+                  {currentLines.map((line, idx) => (
+                    <div key={idx} className={`flex ${line.className || ""}`}>
+                      <span className="w-6 text-right select-none pr-3 text-zinc-600">
+                        {idx + 1}
+                      </span>
+                      <span className={line.indent ? "pl-4" : undefined}>
+                        {line.tokens.map((token, tIdx) =>
+                          token.className ? (
+                            <span key={tIdx} className={token.className}>
+                              {token.text}
+                            </span>
+                          ) : (
+                            <React.Fragment key={tIdx}>{token.text}</React.Fragment>
+                          )
+                        )}
                       </span>
                     </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">3</span>
-                      <span className="pl-4">
-                        <span className="text-zinc-400">name:</span>{" "}
-                        <span className="text-emerald-300">&quot;{personalData.name}&quot;</span>,
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">4</span>
-                      <span className="pl-4">
-                        <span className="text-zinc-400">role:</span>{" "}
-                        <span className="text-emerald-300">&quot;{personalData.role}&quot;</span>,
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">5</span>
-                      <span className="pl-4">
-                        <span className="text-zinc-400">location:</span>{" "}
-                        <span className="text-emerald-300">&quot;{personalData.location}&quot;</span>,
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">6</span>
-                      <span className="pl-4">
-                        <span className="text-zinc-400">focus:</span>{" "}
-                        <span className="text-emerald-300">&quot;Modern Web &amp; Scalable Systems&quot;</span>,
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">7</span>
-                      <span className="pl-4">
-                        <span className="text-zinc-400">stack:</span> [
-                        <span className="text-rose-300">&quot;Next.js&quot;</span>,{" "}
-                        <span className="text-rose-300">&quot;React&quot;</span>,{" "}
-                        <span className="text-cyan-300">&quot;Node&quot;</span>,{" "}
-                        <span className="text-emerald-300">&quot;Mongo&quot;</span>],
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">8</span>
-                      <span className="pl-4">
-                        <span className="text-zinc-400">availableForHire:</span>{" "}
-                        <span className="text-amber-400">true</span>
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">9</span>
-                      <span>&#125;;</span>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-0.5 min-w-max">
-                    <div className="flex text-zinc-500 italic">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">1</span>
-                      <span>{"// Architecture & Stack Matrix"}</span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">2</span>
-                      <span>&#123;</span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">3</span>
-                      <span className="pl-4">
-                        <span className="text-cyan-300">&quot;frontend&quot;</span>: [
-                        <span className="text-emerald-300">&quot;React 19&quot;</span>,{" "}
-                        <span className="text-emerald-300">&quot;Next.js 15+&quot;</span>,{" "}
-                        <span className="text-emerald-300">&quot;TypeScript&quot;</span>],
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">4</span>
-                      <span className="pl-4">
-                        <span className="text-cyan-300">&quot;backend&quot;</span>: [
-                        <span className="text-emerald-300">&quot;Node.js&quot;</span>,{" "}
-                        <span className="text-emerald-300">&quot;Express.js&quot;</span>,{" "}
-                        <span className="text-emerald-300">&quot;REST APIs&quot;</span>],
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">5</span>
-                      <span className="pl-4">
-                        <span className="text-cyan-300">&quot;database&quot;</span>: [
-                        <span className="text-emerald-300">&quot;MongoDB&quot;</span>,{" "}
-                        <span className="text-emerald-300">&quot;Mongoose&quot;</span>],
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">6</span>
-                      <span className="pl-4">
-                        <span className="text-cyan-300">&quot;interests&quot;</span>: [
-                        <span className="text-rose-300">&quot;AgriTech&quot;</span>,{" "}
-                        <span className="text-rose-300">&quot;Real-Time Systems&quot;</span>],
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">7</span>
-                      <span className="pl-4">
-                        <span className="text-cyan-300">&quot;performance&quot;</span>:{" "}
-                        <span className="text-amber-400">100</span>
-                      </span>
-                    </div>
-                    <div className="flex">
-                      <span className="w-6 text-right select-none pr-3 text-zinc-600">8</span>
-                      <span>&#125;</span>
-                    </div>
-                  </div>
-                )}
+                  ))}
+                </div>
               </div>
 
               {/* Status Bar */}

@@ -1,22 +1,67 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import { CloseIcon, ExternalLinkIcon, GithubIcon, CheckCircleIcon } from "./Icons";
 
 export default function ProjectModal({ project, isOpen, onClose }) {
+  const modalRef = useRef(null);
+  const previousFocusRef = useRef(null);
+
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") onClose();
+    if (!isOpen) return undefined;
+
+    previousFocusRef.current = document.activeElement;
+    document.body.style.overflow = "hidden";
+
+    const getFocusableElements = () => {
+      if (!modalRef.current) return [];
+      return Array.from(
+        modalRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        )
+      );
     };
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-      window.addEventListener("keydown", handleKeyDown);
-    } else {
-      document.body.style.overflow = "auto";
-    }
+
+    const focusTimer = requestAnimationFrame(() => {
+      const focusables = getFocusableElements();
+      if (focusables.length > 0) {
+        focusables[0].focus();
+      } else {
+        modalRef.current?.focus();
+      }
+    });
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        onClose();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusables = getFocusableElements();
+        if (focusables.length === 0) {
+          e.preventDefault();
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
+      cancelAnimationFrame(focusTimer);
       document.body.style.overflow = "auto";
       window.removeEventListener("keydown", handleKeyDown);
+      if (previousFocusRef.current instanceof HTMLElement) {
+        previousFocusRef.current.focus();
+      }
     };
   }, [isOpen, onClose]);
 
@@ -31,7 +76,14 @@ export default function ProjectModal({ project, isOpen, onClose }) {
       />
 
       {/* Modal Dialog */}
-      <div className="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-zinc-800 bg-[#111113] p-4 sm:p-6 md:p-8 shadow-2xl text-zinc-100 m-3 sm:m-4">
+      <div
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="project-modal-title"
+        tabIndex={-1}
+        className="relative z-10 w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-2xl border border-zinc-800 bg-[#111113] p-4 sm:p-6 md:p-8 shadow-2xl text-zinc-100 m-3 sm:m-4 focus:outline-none"
+      >
         {/* Top Header */}
         <div className="flex items-start justify-between border-b border-zinc-800 pb-4 sm:pb-5 gap-2">
           <div className="space-y-1">
@@ -40,7 +92,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
               <span className="text-zinc-600" aria-hidden="true">•</span>
               <span>Project #{project.number || "01"}</span>
             </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            <h2 id="project-modal-title" className="text-xl sm:text-2xl font-bold text-white tracking-tight">
               {project.name}
             </h2>
             {project.subtitle && (

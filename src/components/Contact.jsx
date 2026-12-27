@@ -13,13 +13,20 @@ import {
 } from "./Icons";
 
 export default function Contact() {
-  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copyStatus, setCopyStatus] = useState("idle");
 
-  const handleCopyEmail = (e) => {
+  const handleCopyEmail = async (e) => {
     e.preventDefault();
-    navigator.clipboard.writeText(contactConfig.email);
-    setCopiedEmail(true);
-    setTimeout(() => setCopiedEmail(false), 2000);
+    try {
+      if (!navigator?.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(contactConfig.email);
+      setCopyStatus("copied");
+    } catch {
+      setCopyStatus("error");
+    }
+    setTimeout(() => setCopyStatus("idle"), 2000);
   };
 
   const contactChannels = [
@@ -118,11 +125,13 @@ export default function Contact() {
                       aria-label="Copy email address to clipboard"
                       className="min-h-[32px] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-mono text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500"
                     >
-                      {copiedEmail ? (
+                      {copyStatus === "copied" ? (
                         <>
                           <CheckIcon className="w-3.5 h-3.5 text-rose-400" />
                           <span className="text-rose-400">Copied</span>
                         </>
+                      ) : copyStatus === "error" ? (
+                        <span className="text-amber-400">Failed</span>
                       ) : (
                         <>
                           <CopyIcon className="w-3.5 h-3.5" />
