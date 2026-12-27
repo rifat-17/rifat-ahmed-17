@@ -109,10 +109,43 @@ export const primaryTechnologies = skillsMatrixCategories.flatMap((cat) =>
 
 // Featured Projects with Factual Metadata & Working Links
 export const projectsData = [
+  {
+    id: "greenbasket",
+    number: "01",
+    name: "GreenBasket",
+    subtitle: "Full-Stack Online Grocery Marketplace",
+    category: "Full-Stack Web App",
+    route: "app/shop",
+    description:
+      "A multi-role online grocery marketplace and delivery platform supporting Customer, Store Manager, and Admin workflows with a filterable storefront, Stripe checkout, and an AI grocery assistant.",
+    architecture: [
+      "Role-based authentication and dashboards for Customers, Store Managers, and Admins using Better Auth, Google OAuth, and JWT",
+      "RESTful APIs built with Express.js and MongoDB for product catalog, cart, order fulfillment, and store management",
+      "Stripe Checkout and Cash on Delivery workflows with Cloudinary image uploads and Gemini AI grocery assistant",
+      "Modular full-stack architecture with Next.js, TypeScript, Tailwind CSS, and shadcn/ui",
+    ],
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Better Auth",
+      "Stripe",
+    ],
+    liveUrl: "https://green-basket-client-nu.vercel.app/",
+    githubUrl: "https://github.com/rifat-17/green-basket-client",
+    backendUrl: "https://github.com/rifat-17/green-basket-server",
+    accent: "from-emerald-500/20 via-green-500/10 to-transparent",
+    badgeColor: "border-emerald-500/40 text-emerald-300 bg-emerald-500/10",
+    previewType: "greenbasket",
+  },
 
   {
     id: "wedplan",
-    number: "01",
+    number: "02",
     name: "WedPlan",
     subtitle: "Full-Stack Wedding Planning Platform",
     category: "Full-Stack Web App",
@@ -145,7 +178,7 @@ export const projectsData = [
   },
   {
     id: "booknook",
-    number: "02",
+    number: "03",
     name: "BookNook",
     subtitle: "Full-Stack Book Discovery & Borrowing App",
     category: "Full-Stack Web App",
@@ -176,7 +209,7 @@ export const projectsData = [
 
   {
     id: "bazar-dor",
-    number: "03",
+    number: "04",
     name: "BazarDor — বাজার দর",
     subtitle: "Daily Commodity & Market Price Tracking Platform",
     category: "Full-Stack Web App",
@@ -198,7 +231,7 @@ export const projectsData = [
   },
   {
     id: "fit-log",
-    number: "04",
+    number: "05",
     name: "FitLog",
     subtitle: "Workout Tracking & Routine Planner",
     category: "Web Application",
@@ -220,7 +253,7 @@ export const projectsData = [
   },
   {
     id: "dev-stack",
-    number: "05",
+    number: "06",
     name: "DevStack",
     subtitle: "Developer Tools & Resource Directory",
     category: "Frontend Web App",

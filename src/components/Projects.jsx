@@ -19,6 +19,35 @@ export default function Projects({ standalone = false }) {
   // Render stylized interactive UI Mockups for each project
   const renderProjectMockup = (project) => {
 
+    if (project.previewType === "greenbasket") {
+      return (
+        <div className="p-3.5 bg-[#0d0d10] border-b border-zinc-800/80 font-mono text-[11px] select-none">
+          {/* Mock GreenBasket Header */}
+          <div className="flex items-center justify-between pb-2.5 mb-2.5 border-b border-zinc-800/60">
+            <div className="flex items-center gap-1.5 text-zinc-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="text-zinc-300 font-semibold">GreenBasket / Store</span>
+            </div>
+            <span className="text-[10px] text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">
+              Stripe • RBAC
+            </span>
+          </div>
+
+          {/* Grocery & Order Mini Stream */}
+          <div className="space-y-1.5">
+            <div className="p-1.5 px-2 rounded-lg bg-[#141418] border border-zinc-800/70 flex items-center justify-between">
+              <div className="text-[11px] text-zinc-300">Organic Produce Basket</div>
+              <div className="text-[10px] text-emerald-400 font-semibold">In Stock ✓</div>
+            </div>
+            <div className="p-1.5 px-2 rounded-lg bg-[#141418] border border-zinc-800/70 flex items-center justify-between">
+              <div className="text-[11px] text-zinc-300">Order #GB-1042</div>
+              <div className="text-[10px] text-emerald-300">Stripe Paid</div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     if (project.previewType === "wedplan") {
       return (
         <div className="p-3.5 bg-[#0d0d10] border-b border-zinc-800/80 font-mono text-[11px] select-none">
