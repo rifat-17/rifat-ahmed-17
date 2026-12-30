@@ -51,7 +51,7 @@ export const metadata = {
       "Full-Stack Web Developer specializing in React, Next.js, Node.js, and MongoDB. Building responsive, human-centered web apps with clean architecture.",
     images: [
       {
-        url: "/projects/greenBasket.png",
+        url: "/projects/portfolio.png",
         width: 1280,
         height: 720,
         alt: "Mohammod Rifat Ahmed — Full-Stack Web Developer Portfolio",
@@ -63,7 +63,7 @@ export const metadata = {
     title: "Mohammod Rifat Ahmed | Full-Stack Web Developer",
     description:
       "Full-Stack Web Developer specializing in React, Next.js, Node.js, and MongoDB. Building modern web applications with clean architecture.",
-    images: ["/projects/greenBasket.png"],
+    images: ["/projects/portfolio.png"],
   },
   robots: {
     index: true,
